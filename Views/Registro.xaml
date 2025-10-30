@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="aespinalesExamens.Views.Registro"
+             Title="Registro">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label x:Name="lblUsuario" Style="{StaticResource TitleLabelStyle}" />
+
+            <Label Text="REGISTRO" TextColor="Blue" FontSize="22" HorizontalOptions="Center" />
+
+            <!-- Grid: 2 rows x 3 columns -->
+            <Grid >
+
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <Label Text="Nombre" Grid.Row="0" Grid.Column="0" />
+                <Label Text="Apellido" Grid.Row="0" Grid.Column="1" />
+                <Label Text="Voltiamperio VA" Grid.Row="0" Grid.Column="2" />
+
+                <Entry x:Name="txtNombre" Grid.Row="1" Grid.Column="0" Placeholder="Ingrese nombre" />
+                <Entry x:Name="txtApellido" Grid.Row="1" Grid.Column="1" Placeholder="Ingrese apellido" />
+                <Picker x:Name="pkVA" Grid.Row="1" Grid.Column="2" Title="   ">
+                    <Picker.Items>
+                        <x:String>500</x:String>
+                        <x:String>750</x:String>
+                        <x:String>100</x:String>
+                    </Picker.Items>
+                </Picker>
+
+            </Grid>
+
+            <!-- Grid 4x2 -->
+            <Grid >
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+
+                </Grid.ColumnDefinitions>
+
+
+                <Label Text="Fecha" Grid.Row="0" Grid.Column="0" VerticalOptions="Center" />
+                <DatePicker x:Name="dateFecha" Grid.Row="0" Grid.Column="1" />
+
+                <Label Text="Ciudad" Grid.Row="1" Grid.Column="0" VerticalOptions="Center" />
+                <Picker x:Name="pkCiudad" Grid.Row="1" Grid.Column="1" Title="Seleccione ciudad">
+                    <Picker.Items>
+                        <x:String>Cuenca</x:String>
+                        <x:String>Quito</x:String>
+                        <x:String>Guayaquil</x:String>
+                    </Picker.Items>
+                </Picker>
+
+
+                <Label Text="Monto Inicial" Grid.Row="2" Grid.Column="0" VerticalOptions="Center" />
+                <Entry x:Name="txtMontoInicial" Grid.Row="2" Grid.Column="1" Placeholder="Monto inicial" Keyboard="Numeric"/>
+
+                <Button Text="Calcular Pago mensual" x:Name="btnCalcula" Grid.Row="3" Grid.Column="0" Clicked="btnCalcula_Clicked" />
+                <Entry x:Name="txtCuota" Grid.Row="3" Grid.Column="1" IsReadOnly="True" Placeholder="Cuota mensual"/>
+            </Grid>
+
+            <Button Text="Ver Resumen" x:Name="btnResumen" Clicked="btnResumen_Clicked" Style="{StaticResource PrimaryButtonStyle}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>  
